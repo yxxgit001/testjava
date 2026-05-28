@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏷️ 价格猎手 - 电商价格对比工具</title>
+    <link rel="stylesheet" href="web/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏷️ 价格猎手</h1>
+            <p class="subtitle">智能电商价格采集与对比工具 | 京东 · 淘宝 · 拼多多</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="keywordInput" placeholder="输入商品关键词，如：手机、耳机、电脑..." value="无线蓝牙耳机">
+                <button id="searchBtn" class="btn-primary">
+                    <span class="btn-text">🔍 开始采集</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner"></span> 采集中...
+                    </span>
+                </button>
+            </div>
+            <div class="platform-filter">
+                <label><input type="checkbox" name="platform" value="jd" checked> 🏠 京东</label>
+                <label><input type="checkbox" name="platform" value="tb" checked> 🛒 淘宝</label>
+                <label><input type="checkbox" name="platform" value="pdd" checked> 💚 拼多多</label>
+            </div>
+            <div class="demo-hint">
+                💡 页面已预置示例数据，点击上方关键词可直接查看演示效果
+            </div>
+        </section>
+
+        <section id="statsSection" class="stats-section" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalProducts">0</div>
+                    <div class="stat-label">商品总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgPrice">¥0</div>
+                    <div class="stat-label">平均价格</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgSales">0</div>
+                    <div class="stat-label">平均销量</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="crawlTime">0s</div>
+                    <div class="stat-label">采集耗时</div>
+                </div>
+            </div>
+            <div class="platform-stats" id="platformStats"></div>
+        </section>
+
+        <section id="chartSection" class="chart-section" style="display: none;">
+            <h2>📊 数据可视化分析</h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3>价格分布</h3>
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>平台对比</h3>
+                    <canvas id="platformChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="productsSection" class="products-section" style="display: none;">
+            <div class="section-header">
+                <h2>🏆 商品对比列表</h2>
+                <div class="sort-controls">
+                    <label>排序:</label>
+                    <select id="sortSelect">
+                        <option value="price_asc">价格从低到高</option>
+                        <option value="price_desc">价格从高到低</option>
+                        <option value="sales_desc">销量从高到低</option>
+                        <option value="score_desc">评分从高到低</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>价格</th>
+                            <th>销量</th>
+                            <th>评分</th>
+                            <th>平台</th>
+                            <th>标签</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="demoSection" class="demo-section">
+            <h2>📋 示例数据展示</h2>
+            <p class="demo-desc">以下是预置的示例数据，展示工具的功能和界面效果</p>
+            <div class="demo-products" id="demoProducts"></div>
+        </section>
+
+        <footer class="footer">
+            <p>⚠️ 本工具仅供学习和研究使用，请遵守各平台服务条款</p>
+            <p>📌 使用命令 <code>python price_hunter.py search "关键词"</code> 可在终端运行</p>
+        </footer>
+    </div>
+
+    <script src="web/static/app.js"></script>
+</body>
+</html>
