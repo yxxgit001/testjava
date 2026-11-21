@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>沈亦舟 · 产品设计师 / 前端工程师</title>
+<meta name="description" content="沈亦舟的个人作品集：产品设计、交互原型与前端实现。把复杂的产品，做成简单的体验。" />
+<style>
+  :root{
+    --ink:#0b0b0d;
+    --ink-2:#111114;
+    --paper:#f4f1ea;
+    --muted:#9a978f;
+    --line:rgba(244,241,234,.12);
+    --ember:#ff6a3d;
+    --glow:#8b5cf6;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"Inter","SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--ember);color:var(--ink)}
+  ::-webkit-scrollbar{width:9px}
+  ::-webkit-scrollbar-track{background:var(--ink)}
+  ::-webkit-scrollbar-thumb{background:#2a2a2f;border-radius:9px}
+  ::-webkit-scrollbar-thumb:hover{background:#3d3d44}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+  .serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:400}
+
+  /* grain */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(11,11,13,.72);
+    backdrop-filter:blur(16px) saturate(140%);
+    border-bottom-color:var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.14em;font-size:13px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 14px var(--ember);animation:pulse 2.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  .nav-links{display:flex;align-items:center;gap:34px;font-size:13.5px;color:var(--muted)}
+  .nav-links a{position:relative;transition:color .25s}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--paper);transition:width .35s var(--ease);
+  }
+  .nav-links a:hover{color:var(--paper)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:13px;color:var(--paper);
+    transition:.3s var(--ease);
+  }
+  .nav-cta:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ============ HERO ============ */
+  .hero{position:relative;padding:190px 0 120px;overflow:hidden}
+  .aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+  .a1{width:520px;height:520px;background:radial-gradient(circle at 30% 30%,#ff6a3d,transparent 68%);top:-160px;left:-120px;animation:float1 16s ease-in-out infinite}
+  .a2{width:600px;height:600px;background:radial-gradient(circle at 60% 40%,#7c3aed,transparent 66%);top:-80px;right:-200px;animation:float2 19s ease-in-out infinite}
+  .a3{width:380px;height:380px;background:radial-gradient(circle at 50% 50%,#0ea5e9,transparent 64%);bottom:-180px;left:38%;opacity:.28;animation:float1 22s ease-in-out infinite reverse}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,50px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,40px)}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line);border-radius:999px;padding:7px 15px 7px 11px;
+    font-size:12.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:34px;
+    background:rgba(244,241,234,.03);backdrop-filter:blur(6px);
+  }
+  .eyebrow .live{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+  h1{
+    font-size:clamp(46px,7.4vw,104px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:15ch;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,#ff8a5c 0%,#ff6a3d 32%,#b48cff 74%,#7dd3fc 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .it{font-style:italic;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:400}
+  .hero-sub{
+    margin-top:34px;max-width:520px;color:var(--muted);font-size:16.5px;line-height:1.85;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:42px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 28px;font-size:14.5px;
+    font-weight:500;transition:.35s var(--ease);border:1px solid transparent;
+  }
+  .btn-primary{background:var(--paper);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(244,241,234,.55)}
+  .btn-ghost{border-color:var(--line);color:var(--paper)}
+  .btn-ghost:hover{border-color:var(--paper);transform:translateY(-3px)}
+  .btn svg{transition:transform .35s var(--ease)}
+  .btn:hover svg{transform:translateX(4px)}
+
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:44px;margin-top:86px;padding-top:34px;border-top:1px solid var(--line);
+  }
+  .meta-item .k{font-size:11.5px;letter-spacing:.16em;color:#6f6d67;text-transform:uppercase}
+  .meta-item .v{margin-top:7px;font-size:15px}
+
+  /* ============ MARQUEE ============ */
+  .marquee{
+    border-block:1px solid var(--line);padding:22px 0;overflow:hidden;
+    background:linear-gradient(90deg,var(--ink),#141014 50%,var(--ink));
+  }
+  .marquee-track{display:flex;width:max-content;animation:scroll 34s linear infinite}
+  .marquee-track span{
+    font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#7d7a73;white-space:nowrap;padding-right:56px;
+  }
+  .marquee-track span::after{content:"✦";margin-left:56px;color:var(--ember);font-size:10px;vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ============ SECTION BASE ============ */
+  section{position:relative}
+  .sec{padding:130px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+  .sec-num{font-size:12px;letter-spacing:.2em;color:#6f6d67;margin-bottom:16px;display:block}
+  h2{font-size:clamp(32px,4.4vw,54px);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:22ch}
+  .sec-desc{color:var(--muted);font-size:15px;max-width:340px;line-height:1.8}
+
+  /* ============ WORK ============ */
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  @media(max-width:860px){.works{grid-template-columns:1fr}}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(244,241,234,.035),rgba(244,241,234,.012));
+    transition:.55s var(--ease);
+  }
+  .card:hover{transform:translateY(-8px);border-color:rgba(244,241,234,.28);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+  .thumb{aspect-ratio:16/10.4;position:relative;overflow:hidden;background:#0e0e11}
+  .thumb .art{position:absolute;inset:0;transition:transform .8s var(--ease)}
+  .card:hover .thumb .art{transform:scale(1.055)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,11,13,.85));z-index:2}
+
+  /* art 1: aurora grid */
+  .art-1{background:
+      radial-gradient(circle at 24% 28%,rgba(255,106,61,.85),transparent 44%),
+      radial-gradient(circle at 78% 70%,rgba(124,58,237,.85),transparent 46%),
+      #0d0b10;}
+  .art-1::before{
+    content:"";position:absolute;inset:-20%;
+    background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size:38px 38px;
+    transform:perspective(600px) rotateX(56deg) translateY(14%);
+  }
+  .art-1 .orb{
+    position:absolute;width:180px;height:180px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 32% 30%,#fff5ef,#ff8a5c 38%,#a3361a 72%);
+    box-shadow:0 30px 70px -18px rgba(255,106,61,.6);
+  }
+  .art-1 .ring{
+    position:absolute;width:300px;height:300px;border:1px solid rgba(244,241,234,.28);border-radius:50%;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+
+  /* art 2: tide chart */
+  .art-2{background:linear-gradient(160deg,#06121a,#0a2536 48%,#051019)}
+  .art-2 .bars{position:absolute;left:12%;right:12%;bottom:0;height:62%;display:flex;align-items:flex-end;gap:9px}
+  .art-2 .bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#67e8f9,#0891b2);opacity:.85;display:block}
+  .art-2 .float{
+    position:absolute;top:16%;right:10%;padding:11px 16px;border-radius:14px;border:1px solid rgba(103,232,249,.35);
+    background:rgba(6,18,26,.72);backdrop-filter:blur(8px);font-size:12px;color:#a5f3fc;letter-spacing:.06em;
+  }
+
+  /* art 3: type specimen */
+  .art-3{background:#f4f1ea;display:grid;place-items:center}
+  .art-3 .glyph{
+    font-family:Georgia,"Songti SC",serif;font-size:170px;line-height:1;color:#111114;letter-spacing:-.06em;
+    transform:translateY(6px);
+  }
+  .art-3 .tag{
+    position:absolute;left:18px;top:16px;font-size:10.5px;letter-spacing:.22em;color:#8a867d;text-transform:uppercase;
+  }
+  .art-3 .rule{position:absolute;left:18px;right:18px;bottom:44px;height:1px;background:#d8d2c6}
+  .art-3 .small{position:absolute;left:18px;bottom:16px;font-size:10.5px;letter-spacing:.14em;color:#8a867d}
+
+  /* art 4: data viz */
+  .art-4{background:radial-gradient(circle at 50% 120%,#1e1b4b,#0b0b0d 62%)}
+  .art-4 svg{position:absolute;inset:0;width:100%;height:100%}
+  .art-4 .node{fill:#c7d2fe}
+  .art-4 .edge{stroke:rgba(199,210,254,.4);stroke-width:1}
+
+  .card-body{padding:26px 28px 30px;position:relative;z-index:3}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .card h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .card .year{font-size:12px;color:#6f6d67;letter-spacing:.14em}
+  .card p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.75;max-width:42ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{
+    font-size:11.5px;letter-spacing:.06em;color:#b9b6ae;border:1px solid var(--line);
+    border-radius:999px;padding:5px 12px;
+  }
+  .arrow{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+    transition:.4s var(--ease);flex:none;
+  }
+  .card:hover .arrow{background:var(--ember);border-color:var(--ember);color:#1a0d08;transform:rotate(45deg)}
+
+  /* ============ ABOUT ============ */
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:start}
+  @media(max-width:900px){.about{grid-template-columns:1fr;gap:50px}}
+  .about-copy p{color:#c9c6be;font-size:17.5px;line-height:1.95;margin-bottom:24px}
+  .about-copy p .hl{color:var(--paper);border-bottom:1px solid rgba(255,106,61,.6)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .stat{background:var(--ink);padding:28px 24px;transition:background .4s}
+  .stat:hover{background:#131317}
+  .stat .n{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}
+  .stat .n em{font-style:normal;color:var(--ember)}
+  .stat .l{margin-top:9px;font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+
+  /* ============ CAPABILITIES ============ */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+  @media(max-width:860px){.caps{grid-template-columns:1fr}}
+  .cap{background:var(--ink);padding:44px 36px;transition:background .45s}
+  .cap:hover{background:#121216}
+  .cap .idx{font-size:11.5px;letter-spacing:.2em;color:var(--ember);margin-bottom:26px;display:block}
+  .cap h4{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+  .cap p{color:var(--muted);font-size:14.5px;line-height:1.8}
+  .cap ul{list-style:none;margin-top:22px;display:grid;gap:9px}
+  .cap li{font-size:13.5px;color:#b9b6ae;display:flex;gap:10px;align-items:center}
+  .cap li::before{content:"";width:5px;height:5px;border-radius:50%;background:#3f3f46;flex:none}
+
+  /* ============ CONTACT ============ */
+  .contact{padding:140px 0 120px;text-align:center;position:relative;overflow:hidden}
+  .contact .glow{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    width:760px;height:420px;background:radial-gradient(ellipse,rgba(255,106,61,.2),transparent 68%);filter:blur(60px);pointer-events:none;
+  }
+  .contact h2{margin:0 auto;max-width:18ch}
+  .contact .lead{margin:26px auto 0;max-width:440px;color:var(--muted);font-size:15.5px;line-height:1.85}
+  .mail{
+    display:inline-block;margin-top:44px;font-size:clamp(22px,3.6vw,38px);letter-spacing:-.02em;font-weight:500;
+    border-bottom:1px solid rgba(244,241,234,.3);padding-bottom:10px;transition:.35s var(--ease);
+  }
+  .mail:hover{color:var(--ember);border-color:var(--ember)}
+  .socials{display:flex;justify-content:center;gap:12px;margin-top:52px;flex-wrap:wrap}
+  .socials a{
+    border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:13px;color:var(--muted);
+    transition:.3s var(--ease);
+  }
+  .socials a:hover{color:var(--paper);border-color:var(--paper);transform:translateY(-2px)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#6f6d67;letter-spacing:.04em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot"></span>S.Y.ZHOU</a>
+    <nav class="nav-links">
+      <a href="#work">作品</a>
+      <a href="#about">关于</a>
+      <a href="#lab">能力</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="nav-cta" href="#contact">聊聊合作</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="wrap">
+      <span class="eyebrow"><span class="live"></span>目前可接新的设计合作 · 杭州 / 远程</span>
+      <h1>把<span class="it">复杂</span>的产品，<br>做成<span class="grad">简单</span>的体验。</h1>
+      <p class="hero-sub">
+        我是沈亦舟，一名产品设计师与前端工程师。过去六年，我在 SaaS、金融科技与创作者工具的交叉地带工作，
+        负责从 0 到 1 的产品定义、设计系统与可交付的前端实现。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">
+          查看作品
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact">联系我</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><div class="k">Role</div><div class="v">Product Design · Front-end</div></div>
+        <div class="meta-item"><div class="k">Experience</div><div class="v">6 年 · 30+ 项目</div></div>
+        <div class="meta-item"><div class="k">Focus</div><div class="v">设计系统 · 数据产品</div></div>
+        <div class="meta-item"><div class="k">Status</div><div class="v">Open for work</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Product Design</span><span>Design System</span><span>Interaction</span><span>Front-end</span><span>Prototyping</span><span>Data Viz</span>
+      <span>Product Design</span><span>Design System</span><span>Interaction</span><span>Front-end</span><span>Prototyping</span><span>Data Viz</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-num">01 — SELECTED WORK</span>
+          <h2>几个我真正参与到底的作品</h2>
+        </div>
+        <p class="sec-desc">从需求拆解、交互原型到设计系统与前端交付，以下项目都由我主导或深度参与。</p>
+      </div>
+
+      <div class="works">
+        <article class="card reveal">
+          <div class="thumb">
+            <div class="art art-1">
+              <div class="ring"></div>
+              <div class="orb"></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Aurora OS</h3>
+              <span class="year">2025</span>
+            </div>
+            <p>为一家 B 端 SaaS 重构的设计系统：42 个组件、双主题与无障碍规范，交付周期缩短约 40%。</p>
+            <div class="chips"><span class="chip">Design System</span><span class="chip">Figma</span><span class="chip">Tokens</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="thumb">
+            <div class="art art-2">
+              <div class="bars">
+                <i style="height:34%"></i><i style="height:52%"></i><i style="height:41%"></i><i style="height:68%"></i>
+                <i style="height:58%"></i><i style="height:82%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:74%"></i>
+              </div>
+              <div class="float">月支出 · ¥8,420 ↓12%</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Tide</h3>
+              <span class="year">2024</span>
+            </div>
+            <p>面向年轻人的个人财务 App。用「潮汐」隐喻重构记账流程，次月留存提升 23%。</p>
+            <div class="chips"><span class="chip">Mobile</span><span class="chip">Fintech</span><span class="chip">Prototype</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="thumb">
+            <div class="art art-3">
+              <span class="tag">Type Specimen</span>
+              <span class="glyph">Aa</span>
+              <div class="rule"></div>
+              <span class="small">MONO / 2024 — 极简写作</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Mono</h3>
+              <span class="year">2024</span>
+            </div>
+            <p>一个没有侧边栏、没有标签页的写作工具。专注排版与键盘流，让写作回到文字本身。</p>
+            <div class="chips"><span class="chip">Editorial</span><span class="chip">Typography</span><span class="chip">Web App</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="thumb">
+            <div class="art art-4">
+              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+                <line class="edge" x1="80" y1="70" x2="200" y2="130"/>
+                <line class="edge" x1="200" y1="130" x2="320" y2="78"/>
+                <line class="edge" x1="200" y1="130" x2="150" y2="210"/>
+                <line class="edge" x1="200" y1="130" x2="300" y2="196"/>
+                <line class="edge" x1="80" y1="70" x2="150" y2="210"/>
+                <circle class="node" cx="80" cy="70" r="6"/>
+                <circle class="node" cx="200" cy="130" r="9"/>
+                <circle class="node" cx="320" cy="78" r="6"/>
+                <circle class="node" cx="150" cy="210" r="5"/>
+                <circle class="node" cx="300" cy="196" r="7"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Atlas</h3>
+              <span class="year">2023</span>
+            </div>
+            <p>企业级数据可视化平台。重新设计了查询—图表—分享的主链路，复杂报表操作步骤减少一半。</p>
+            <div class="chips"><span class="chip">Data Viz</span><span class="chip">Dashboard</span><span class="chip">B2B</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <span class="sec-num reveal">02 — ABOUT</span>
+      <div class="about">
+        <div class="about-copy reveal">
+          <p>
+            我相信好的设计不是装饰，而是把复杂问题<span class="hl">拆解成少数几个清晰的决定</span>。
+            在项目里，我习惯先和团队一起把问题定义清楚，再动手画第一版线框。
+          </p>
+          <p>
+            设计之外，我长期写前端。能自己把设计稿实现出来，让我对间距、动效与性能有更真实的手感，
+            也让设计与工程之间少一层翻译损耗。最近我在研究 AI 辅助的产品交互与自适应界面。
+          </p>
+          <p>
+            工作之外：爬山、冲咖啡、收集城市里好看的路牌。
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><div class="n">6<em>+</em></div><div class="l">年产品设计经验</div></div>
+          <div class="stat"><div class="n">30<em>+</em></div><div class="l">交付项目</div></div>
+          <div class="stat"><div class="n">4</div><div class="l">开源设计工具</div></div>
+          <div class="stat"><div class="n">12<em>k</em></div><div class="l">设计社区关注者</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="lab">
+    <div class="wrap" style="margin-bottom:56px">
+      <span class="sec-num reveal">03 — CAPABILITIES</span>
+      <h2 class="reveal" style="max-width:26ch">我能为团队带来什么</h2>
+    </div>
+    <div class="caps">
+      <div class="cap reveal">
+        <span class="idx">/ 01</span>
+        <h4>产品设计</h4>
+        <p>从用户研究到信息架构，把模糊需求变成可执行的设计方案。</p>
+        <ul><li>需求拆解与流程设计</li><li>线框与高保真原型</li><li>可用性测试</li></ul>
+      </div>
+      <div class="cap reveal">
+        <span class="idx">/ 02</span>
+        <h4>设计系统</h4>
+        <p>建立可持续维护的组件库与设计规范，让设计规模化。</p>
+        <ul><li>Design Tokens</li><li>组件库与文档</li><li>多端一致性</li></ul>
+      </div>
+      <div class="cap reveal">
+        <span class="idx">/ 03</span>
+        <h4>前端实现</h4>
+        <p>用 React / TypeScript 把设计 1:1 落到真实产品里。</p>
+        <ul><li>响应式界面</li><li>动效与交互细节</li><li>性能与可访问性</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="glow"></div>
+    <div class="wrap reveal">
+      <span class="sec-num">04 — CONTACT</span>
+      <h2>有个想法？<br>我们<span class="serif" style="font-style:italic">聊聊</span>。</h2>
+      <p class="lead">无论是产品从 0 到 1、设计系统搭建，还是想找人补上前端那一环，都欢迎直接写信给我。</p>
+      <a class="mail" href="mailto:hello@shenyizhou.design">hello@shenyizhou.design</a>
+      <div class="socials">
+        <a href="#work">Dribbble</a>
+        <a href="#work">GitHub</a>
+        <a href="#work">即刻</a>
+        <a href="#work">小红书</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 沈亦舟 · 用 HTML 与 CSS 手工搭建</span>
+      <span>Designed &amp; built with care in Hangzhou</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
